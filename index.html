@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة الأدوات الذكية - أدوات مجانية عبر الإنترنت لتسهيل حياتك اليومية">
+    <meta name="keywords" content="حاسبة, تحويل عملات, حاسبة قروض, مؤشر كتلة الجسم, عداد كلمات">
+    <title>منصة الأدوات الذكية - أدوات مجانية احترافية</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            min-height: 100vh; 
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo { font-size: 1.5em; font-weight: bold; color: #667eea; }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-buttons button {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .nav-buttons button:hover { background: #764ba2; }
+        
+        /* Header */
+        header { 
+            text-align: center; 
+            color: white; 
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header h1 { 
+            font-size: 3.5em; 
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        header p { 
+            font-size: 1.3em; 
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px;
+        }
+        
+        /* Tools Grid */
+        .tools-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 25px; 
+            margin-bottom: 40px;
+        }
+        
+        .tool-card { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 30px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-left: 5px solid #667eea;
+        }
+        
+        .tool-card:hover { 
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            border-left-color: #764ba2;
+        }
+        
+        .tool-card h3 { 
+            color: #667eea; 
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        
+        .tool-card p { 
+            color: #666; 
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        /* Ad Spaces */
+        .ad-space { 
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border: 2px dashed #667eea;
+            padding: 50px;
+            text-align: center;
+            margin: 40px 0;
+            border-radius: 15px;
+            color: #667eea;
+            font-size: 0.95em;
+            font-weight: bold;
+        }
+        
+        /* Tool Content */
+        .tool-content { 
+            display: none; 
+            background: white; 
+            border-radius: 15px; 
+            padding: 40px; 
+            margin-bottom: 30px;
+            animation: fadeIn 0.3s ease-in;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .tool-content.active { display: block; }
+        
+        .tool-content h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        input, select, textarea { 
+            padding: 12px; 
+            margin: 12px 0; 
+            border: 2px solid #ddd; 
+            border-radius: 8px; 
+            font-size: 1em;
+            width: 100%;
+            transition: 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.2);
+        }
+        
+        button { 
+            padding: 12px 30px; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; 
+            cursor: pointer; 
+            border: none; 
+            border-radius: 8px; 
+            transition: 0.3s;
+            font-weight: bold;
+            font-size: 1em;
+            margin-top: 10px;
+        }
+        
+        button:hover { 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .result { 
+            background: linear-gradient(135deg, #f0f4ff 0%, #f9f9ff 100%);
+            padding: 20px; 
+            margin-top: 20px; 
+            border-left: 5px solid #667eea; 
+            border-radius: 8px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .result strong { color: #667eea; }
+        
+        /* Stats Section */
+        .stats {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .stat-item h3 { font-size: 2.5em; margin-bottom: 10px; }
+        .stat-item p { font-size: 1.1em; opacity: 0.9; }
+        
+        /* FAQ Section */
+        .faq {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .faq h2 { 
+            color: #667eea; 
+            margin-bottom: 30px;
+            font-size: 2em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .faq-item {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+        
+        .faq-item:last-child { border-bottom: none; }
+        
+        .faq-item strong { 
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+        
+        .faq-item p { color: #666; line-height: 1.6; }
+        
+        /* Footer */
+        footer { 
+            text-align: center; 
+            color: white; 
+            margin-top: 60px; 
+            padding: 30px 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        footer p { margin: 10px 0; }
+        
+        .social-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .social-links a:hover { opacity: 0.7; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            .tools-grid { grid-template-columns: 1fr; }
+            nav { flex-direction: column; gap: 15px; }
+            .nav-buttons { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">⚡ منصة الأدوات الذكية</div>
+        <div class="nav-buttons">
+            <button onclick="showTool('home')">الرئيسية</button>
+            <button onclick="toggleLang()">English</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Header -->
+        <header id="home">
+            <h1 id="title">منصة الأدوات الذكية</h1>
+            <p id="subtitle">أدوات مجانية احترافية لتسهيل حياتك اليومية</p>
+            <div>
+                <span class="badge">✨ مجاني تماماً</span>
+                <span class="badge">🌍 متعدد اللغات</span>
+                <span class="badge">⚡ سريع جداً</span>
+            </div>
+        </header>
+
+        <!-- إعلان أعلى -->
+        <div class="ad-space">
+            <p id="ad-text">📢 مساحة إعلانية - ضع إعلاناتك هنا (Google AdSense)</p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-item">
+                <h3>9+</h3>
+                <p id="stat1">أدوات ذكية</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p id="stat2">مجاني</p>
+            </div>
+            <div class="stat-item">
+                <h3>⚡</h3>
+                <p id="stat3">بدون تسجيل</p>
+            </div>
+            <div class="stat-item">
+                <h3>🌐</h3>
+                <p id="stat4">متعدد اللغات</p>
+            </div>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="tools-grid">
+            <div class="tool-card" onclick="showTool('calculator')">
+                <h3>🧮 الحاسبة</h3>
+                <p id="calc-desc">حاسبة بسيطة وسريعة للعمليات الحسابية الأساسية</p>
+            </div>
+            <div class="tool-card" onclick="showTool('currency')">
+                <h3>💱 تحويل العملات</h3>
+                <p id="curr-desc">تحويل سريع وفوري بين العملات العالمية</p>
+            </div>
+            <div class="tool-card" onclick="showTool('loan')">
+                <h3>🏦 حاسبة القروض</h3>
+                <p id="loan-desc">احسب مبلغ القسط الشهري والفائدة الإجمالية</p>
+            </div>
+            <div class="tool-card" onclick="showTool('bmi')">
+                <h3>⚖️ مؤشر كتلة الجسم</h3>
+                <p id="bmi-desc">احسب مؤشر كتلة جسمك والفئة الصحية</p>
+            </div>
+            <div class="tool-card" onclick="showTool('text')">
+                <h3>📝 عداد الكلمات</h3>
+                <p id="text-desc">عد الكلمات والأحرف والجمل في النصوص</p>
+            </div>
+            <div class="tool-card" onclick="showTool('discount')">
+                <h3>🏷️ حاسبة الخصم</h3>
+                <p id="disc-desc">احسب السعر الجديد بعد تطبيق الخصم</p>
+            </div>
+            <div class="tool-card" onclick="showTool('percentage')">
+                <h3>📊 حاسبة النسبة المئوية</h3>
+                <p id="perc-desc">احسب النسبة المئوية بسهولة وسرعة</p>
+            </div>
+            <div class="tool-card" onclick="showTool('unit')">
+                <h3>📏 محول الوحدات</h3>
+                <p id="unit-desc">تحويل سريع بين وحدات القياس المختلفة</p>
+            </div>
+            <div class="tool-card" onclick="showTool('age')">
+                <h3>🎂 حاسبة العمر</h3>
+                <p id="age-desc">احسب عمرك بالسنوات والأشهر والأيام</p>
+            </div>
+        </div>
+
+        <!-- محتوى الأدوات -->
+        <div class="tool-content active" id="home">
+            <h2 id="welcome-title">أهلاً وسهلاً بك</h2>
+            <p style="font-size: 1.1em; line-height: 1.8; color: #666;">
+                مرحباً بك في <strong>منصة الأدوات الذكية</strong> - مجموعة متكاملة من الأدوات المجانية التي تساعدك في حياتك اليومية.
+                <br><br>
+                اختر أي أداة من القائمة أعلاه واستمتع بتجربة سلسة وسريعة. جميع الأدوات تعمل بدون الحاجة للتسجيل أو تحميل أي برامج.
+                <br><br>
+                <strong>المميزات:</strong>
+                <br>✅ أدوات احترافية وموثوقة
+                <br>✅ واجهة سهلة الاستخدام
+                <br>✅ تدعم العربية والإنجليزية
+                <br>✅ سرعة فائقة في الحساب
+            </p>
+        </div>
+
+        <div class="tool-content" id="calculator">
+            <h2 id="calc-title">الحاسبة</h2>
+            <p style="color: #666; margin-bottom: 20px;">أداة حسابية بسيطة وسريعة للعمليات الحسابية الأساسية</p>
+            <input type="number" id="num1" placeholder="أدخل الرقم الأول">
+            <select id="operation">
+                <option value="+">جمع (+)</option>
+                <option value="-">طرح (-)</option>
+                <option value="*">ضرب (×)</option>
+                <option value="/">قسمة (÷)</option>
+            </select>
+            <input type="number" id="num2" placeholder="أدخل الرقم الثاني">
+            <button onclick="calculate()">احسب النتيجة</button>
+            <div id="calc-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="currency">
+            <h2 id="curr-title">تحويل العملات</h2>
+            <p style="color: #666; margin-bottom: 20px;">تحويل فوري وسريع بين العملات العالمية</p>
+            <input type="number" id="amount" placeholder="المبلغ" value="1">
+            <select id="from-currency">
+                <option value="USD">دولار أمريكي (USD)</option>
+                <option value="EUR">يورو (EUR)</option>
+                <option value="SAR">ريال سعودي (SAR)</option>
+                <option value="AED">درهم إماراتي (AED)</option>
+                <option value="EGP">جنيه مصري (EGP)</option>
+            </select>
+            <select id="to-currency">
+                <option value="EUR">يورو (EUR)</option>
+                <option value="USD">دولار أمريكي (USD)</option>
+                <option value="SAR">ريال سعودي (SAR)</option>
+                <option value="AED">درهم إماراتي (AED)</option>
+                <option value="EGP">جنيه مصري (EGP)</option>
+            </select>
+            <button onclick="convertCurrency()">تحويل الآن</button>
+            <div id="curr-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="loan">
+            <h2 id="loan-title">حاسبة القروض</h2>
+            <p style="color: #666; margin-bottom: 20px;">احسب القسط الشهري والفائدة الإجمالية للقرض</p>
+            <input type="number" id="principal" placeholder="مبلغ القرض" value="100000">
+            <input type="number" id="rate" placeholder="معدل الفائدة السنوية (%)" value="5">
+            <input type="number" id="months" placeholder="عدد الأشهر" value="60">
+            <button onclick="calculateLoan()">احسب القسط</button>
+            <div id="loan-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="bmi">
+            <h2 id="bmi-title">مؤشر كتلة الجسم</h2>
+            <p style="color: #666; margin-bottom: 20px;">احسب مؤشر كتلة جسمك وتعرف على فئتك الصحية</p>
+            <input type="number" id="weight" placeholder="الوزن (كغ)" value="70">
+            <input type="number" id="height" placeholder="الطول (سم)" value="175">
+            <button onclick="calculateBMI()">احسب المؤشر</button>
+            <div id="bmi-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="text">
+            <h2 id="text-title">عداد الكلمات</h2>
+            <p style="color: #666; margin-bottom: 20px;">عد الكلمات والأحرف والجمل في نصك</p>
+            <textarea id="text-input" placeholder="الصق نصك هنا..."></textarea>
+            <button onclick="countText()">عد الكلمات</button>
+            <div id="text-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="discount">
+            <h2 id="disc-title">حاسبة الخصم</h2>
+            <p style="color: #666; margin-bottom: 20px;">احسب السعر الجديد بعد تطبيق الخصم</p>
+            <input type="number" id="original-price" placeholder="السعر الأصلي" value="100">
+            <input type="number" id="discount-percent" placeholder="نسبة الخصم (%)" value="20">
+            <button onclick="calculateDiscount()">احسب السعر الجديد</button>
+            <div id="disc-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="percentage">
+            <h2 id="perc-title">حاسبة النسبة المئوية</h2>
+            <p style="color: #666; margin-bottom: 20px;">احسب النسبة المئوية بسهولة</p>
+            <input type="number" id="part" placeholder="الجزء" value="25">
+            <input type="number" id="whole" placeholder="الكل" value="100">
+            <button onclick="calculatePercentage()">احسب النسبة</button>
+            <div id="perc-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="unit">
+            <h2 id="unit-title">محول الوحدات</h2>
+            <p style="color: #666; margin-bottom: 20px;">تحويل سريع بين وحدات القياس</p>
+            <input type="number" id="unit-value" placeholder="القيمة" value="1">
+            <select id="from-unit">
+                <option value="km">كيلومتر (km)</option>
+                <option value="m">متر (m)</option>
+                <option value="cm">سنتيمتر (cm)</option>
+                <option value="mile">ميل (mile)</option>
+            </select>
+            <select id="to-unit">
+                <option value="m">متر (m)</option>
+                <option value="km">كيلومتر (km)</option>
+                <option value="cm">سنتيمتر (cm)</option>
+                <option value="mile">ميل (mile)</option>
+            </select>
+            <button onclick="convertUnit()">تحويل</button>
+            <div id="unit-result" class="result" style="display:none;"></div>
+        </div>
+
+        <div class="tool-content" id="age">
+            <h2 id="age-title">حاسبة العمر</h2>
+            <p style="color: #666; margin-bottom: 20px;">احسب عمرك بالسنوات والأشهر والأيام</p>
+            <label id="dob-label">تاريخ الميلاد:</label>
+            <input type="date" id="dob">
+            <button onclick="calculateAge()">احسب العمر</button>
+            <div id="age-result" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq">
+            <h2 id="faq-title">الأسئلة الشائعة</h2>
+            <div class="faq-item">
+                <strong id="faq1-q">❓ هل الأدوات آمنة للاستخدام؟</strong>
+                <p id="faq1-a">نعم، جميع الأدوات آمنة تماماً وتعمل بدون تخزين أي بيانات شخصية. جميع الحسابات تتم محلياً في متصفحك.</p>
+            </div>
+            <div class="faq-item">
+                <strong id="faq2-q">❓ هل يتطلب التسجيل أو الدفع؟</strong>
+                <p id="faq2-a">لا، جميع الأدوات مجانية تماماً ولا تتطلب أي تسجيل أو دفع. يمكنك استخدامها مباشرة.</p>
+            </div>
+            <div class="faq-item">
+                <strong id="faq3-q">❓ هل الموقع يدعم اللغات الأخرى؟</strong>
+                <p id="faq3-a">نعم، الموقع يدعم العربية والإنجليزية. اضغط على زر اللغة في الأعلى للتبديل.</p>
+            </div>
+            <div class="faq-item">
+                <strong id="faq4-q">❓ هل يمكن استخدام الأدوات بدون إنترنت؟</strong>
+                <p id="faq4-a">بعد تحميل الصفحة، معظم الأدوات تعمل بدون إنترنت. لكن تحويل العملات يحتاج اتصال إنترنت.</p>
+            </div>
+        </div>
+
+        <!-- إعلان أسفل -->
+        <div class="ad-space">
+            <p id="ad-text2">📢 مساحة إعلانية - ضع إعلاناتك هنا (Google AdSense)</p>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p id="footer-text">© 2024 منصة الأدوات الذكية - جميع الحقوق محفوظة</p>
+            <p id="footer-desc">أدوات مجانية احترافية لتسهيل حياتك اليومية</p>
+            <div class="social-links">
+                <a href="#" id="social1">📘 Facebook</a>
+                <a href="#" id="social2">𝕏 Twitter</a>
+                <a href="#" id="social3">📷 Instagram</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                title: 'منصة الأدوات الذكية',
+                subtitle: 'أدوات مجانية احترافية لتسهيل حياتك اليومية',
+                'calc-desc': 'حاسبة بسيطة وسريعة للعمليات الحسابية الأساسية',
+                'curr-desc': 'تحويل سريع وفوري بين العملات العالمية',
+                'loan-desc': 'احسب مبلغ القسط الشهري والفائدة الإجمالية',
+                'bmi-desc': 'احسب مؤشر كتلة جسمك والفئة الصحية',
+                'text-desc': 'عد الكلمات والأحرف والجمل في النصوص',
+                'disc-desc': 'احسب السعر الجديد بعد تطبيق الخصم',
+                'perc-desc': 'احسب النسبة المئوية بسهولة وسرعة',
+                'unit-desc': 'تحويل سريع بين وحدات القياس المختلفة',
+                'age-desc': 'احسب عمرك بالسنوات والأشهر والأيام',
+                'calc-title': 'الحاسبة',
+                'curr-title': 'تحويل العملات',
+                'loan-title': 'حاسبة القروض',
+                'bmi-title': 'مؤشر كتلة الجسم',
+                'text-title': 'عداد الكلمات',
+                'disc-title': 'حاسبة الخصم',
+                'perc-title': 'حاسبة النسبة المئوية',
+                'unit-title': 'محول الوحدات',
+                'age-title': 'حاسبة العمر',
+                'welcome-title': 'أهلاً وسهلاً بك',
+                'ad-text': '📢 مساحة إعلانية - ضع إعلاناتك هنا (Google AdSense)',
+                'footer-text': '© 2024 منصة الأدوات الذكية - جميع الحقوق محفوظة',
+                'footer-desc': 'أدوات مجانية احترافية لتسهيل حياتك اليومية',
+                'stat1': 'أدوات ذكية',
+                'stat2': 'مجاني',
+                'stat3': 'بدون تسجيل',
+                'stat4': 'متعدد اللغات',
+                'faq-title': 'الأسئلة الشائعة',
+                'faq1-q': '❓ هل الأدوات آمنة للاستخدام؟',
+                'faq1-a': 'نعم، جميع الأدوات آمنة تماماً وتعمل بدون تخزين أي بيانات شخصية. جميع الحسابات تتم محلياً في متصفحك.',
+                'faq2-q': '❓ هل يتطلب التسجيل أو الدفع؟',
+                'faq2-a': 'لا، جميع الأدوات مجانية تماماً ولا تتطلب أي تسجيل أو دفع. يمكنك استخدامها مباشرة.',
+                'faq3-q': '❓ هل الموقع يدعم اللغات الأخرى؟',
+                'faq3-a': 'نعم، الموقع يدعم العربية والإنجليزية. اضغط على زر اللغة في الأعلى للتبديل.',
+                'faq4-q': '❓ هل يمكن استخدام الأدوات بدون إنترنت؟',
+                'faq4-a': 'بعد تحميل الصفحة، معظم الأدوات تعمل بدون إنترنت. لكن تحويل العملات يحتاج اتصال إنترنت.',
+                'dob-label': 'تاريخ الميلاد:',
+                'social1': '📘 Facebook',
+                'social2': '𝕏 Twitter',
+                'social3': '📷 Instagram'
+            },
+            en: {
+                title: 'Smart Tools Platform',
+                subtitle: 'Professional free tools to simplify your daily life',
+                'calc-desc': 'Simple and fast calculator for basic calculations',
+                'curr-desc': 'Quick and instant conversion between global currencies',
+                'loan-desc': 'Calculate monthly loan installment and total interest',
+                'bmi-desc': 'Calculate your body mass index and health category',
+                'text-desc': 'Count words, characters and sentences in texts',
+                'disc-desc': 'Calculate new price after discount',
+                'perc-desc': 'Calculate percentage easily and quickly',
+                'unit-desc': 'Quick conversion between different units of measurement',
+                'age-desc': 'Calculate your age in years, months and days',
+                'calc-title': 'Calculator',
+                'curr-title': 'Currency Converter',
+                'loan-title': 'Loan Calculator',
+                'bmi-title': 'Body Mass Index',
+                'text-title': 'Word Counter',
+                'disc-title': 'Discount Calculator',
+                'perc-title': 'Percentage Calculator',
+                'unit-title': 'Unit Converter',
+                'age-title': 'Age Calculator',
+                'welcome-title': 'Welcome',
+                'ad-text': '📢 Ad space - Place your ads here (Google AdSense)',
+                'footer-text': '© 2024 Smart Tools Platform - All rights reserved',
+                'footer-desc': 'Professional free tools to simplify your daily life',
+                'stat1': 'Smart Tools',
+                'stat2': 'Completely Free',
+                'stat3': 'No Registration',
+                'stat4': 'Multi-Language',
+                'faq-title': 'Frequently Asked Questions',
+                'faq1-q': '❓ Are the tools safe to use?',
+                'faq1-a': 'Yes, all tools are completely safe and work without storing any personal data. All calculations are done locally in your browser.',
+                'faq2-q': '❓ Does it require registration or payment?',
+                'faq2-a': 'No, all tools are completely free and do not require any registration or payment. You can use them directly.',
+                'faq3-q': '❓ Does the site support other languages?',
+                'faq3-a': 'Yes, the site supports Arabic and English. Click the language button at the top to switch.',
+                'faq4-q': '❓ Can I use the tools without internet?',
+                'faq4-a': 'After loading the page, most tools work without internet. However, currency conversion requires internet connection.',
+                'dob-label': 'Date of Birth:',
+                'social1': '📘 Facebook',
+                'social2': '𝕏 Twitter',
+                'social3': '📷 Instagram'
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLang() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            
+            Object.keys(translations[currentLang]).forEach(key => {
+                const elem = document.getElementById(key);
+                if (elem) elem.textContent = translations[currentLang][key];
+            });
+            
+            document.querySelector('.nav-buttons button:last-child').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+        }
+
+        function showTool(toolId) {
+            document.querySelectorAll('.tool-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(toolId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function calculate() {
+            const num1 = parseFloat(document.getElementById('num1').value);
+            const num2 = parseFloat(document.getElementById('num2').value);
+            const op = document.getElementById('operation').value;
+            let result;
+            
+            if (isNaN(num1) || isNaN(num2)) {
+                alert(currentLang === 'ar' ? 'أدخل أرقام صحيحة' : 'Enter valid numbers');
+                return;
+            }
+            
+            switch(op) {
+                case '+': result = num1 + num2; break;
+                case '-': result = num1 - num2; break;
+                case '*': result = num1 * num2; break;
+                case '/': result = num2 !== 0 ? num1 / num2 : 'Error'; break;
+            }
+            
+            const resultDiv = document.getElementById('calc-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'النتيجة' : 'Result'}:</strong> ${typeof result === 'number' ? result.toFixed(2) : result}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('amount').value);
+            const rates = { USD: 1, EUR: 0.92, SAR: 3.75, AED: 3.67, EGP: 30.5 };
+            const from = document.getElementById('from-currency').value;
+            const to = document.getElementById('to-currency').value;
+            
+            const converted = (amount / rates[from]) * rates[to];
+            const resultDiv = document.getElementById('curr-result');
+            resultDiv.innerHTML = `<strong>${amount} ${from}</strong> = <strong>${converted.toFixed(2)} ${to}</strong>`;
+            resultDiv.style.display = 'block';
+        }
+
+        function calculateLoan() {
+            const principal = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100 / 12;
+            const months = parseInt(document.getElementById('months').value);
+            
+            const monthlyPayment = (principal * rate * Math.pow(1 + rate, months)) / (Math.pow(1 + rate, months) - 1);
+            const totalPayment = monthlyPayment * months;
+            const totalInterest = totalPayment - principal;
+            
+            const resultDiv = document.getElementById('loan-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'القسط الشهري' : 'Monthly Payment'}:</strong> ${monthlyPayment.toFixed(2)}<br><strong>${currentLang === 'ar' ? 'إجمالي الفائدة' : 'Total Interest'}:</strong> ${totalInterest.toFixed(2)}<br><strong>${currentLang === 'ar' ? 'إجمالي المبلغ' : 'Total Amount'}:</strong> ${totalPayment.toFixed(2)}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            const bmi = weight / (height * height);
+            
+            let category = '';
+            if (bmi < 18.5) category = currentLang === 'ar' ? 'نقص وزن 🔴' : 'Underweight 🔴';
+            else if (bmi < 25) category = currentLang === 'ar' ? 'وزن صحي 🟢' : 'Healthy 🟢';
+            else if (bmi < 30) category = currentLang === 'ar' ? 'زيادة وزن 🟡' : 'Overweight 🟡';
+            else category = currentLang === 'ar' ? 'سمنة 🔴' : 'Obese 🔴';
+            
+            const resultDiv = document.getElementById('bmi-result');
+            resultDiv.innerHTML = `<strong>BMI:</strong> ${bmi.toFixed(2)}<br><strong>${currentLang === 'ar' ? 'الفئة' : 'Category'}:</strong> ${category}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function countText() {
+            const text = document.getElementById('text-input').value;
+            const words = text.trim().split(/\s+/).filter(w => w.length > 0).length;
+            const chars = text.length;
+            const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            
+            const resultDiv = document.getElementById('text-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'عدد الكلمات' : 'Words'}:</strong> ${words}<br><strong>${currentLang === 'ar' ? 'عدد الأحرف' : 'Characters'}:</strong> ${chars}<br><strong>${currentLang === 'ar' ? 'عدد الجمل' : 'Sentences'}:</strong> ${sentences}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function calculateDiscount() {
+            const price = parseFloat(document.getElementById('original-price').value);
+            const discount = parseFloat(document.getElementById('discount-percent').value);
+            const newPrice = price * (1 - discount / 100);
+            const saved = price - newPrice;
+            
+            const resultDiv = document.getElementById('disc-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'السعر الأصلي' : 'Original Price'}:</strong> ${price.toFixed(2)}<br><strong>${currentLang === 'ar' ? 'السعر الجديد' : 'New Price'}:</strong> ${newPrice.toFixed(2)}<br><strong>${currentLang === 'ar' ? 'المبلغ المحفوظ' : 'Amount Saved'}:</strong> ${saved.toFixed(2)}`;
+            resultDiv.style.display = 'block';
+        }
+
+        function calculatePercentage() {
+            const part = parseFloat(document.getElementById('part').value);
+            const whole = parseFloat(document.getElementById('whole').value);
+            const percentage = (part / whole) * 100;
+            
+            const resultDiv = document.getElementById('perc-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'النسبة المئوية' : 'Percentage'}:</strong> ${percentage.toFixed(2)}%`;
+            resultDiv.style.display = 'block';
+        }
+
+        function convertUnit() {
+            const value = parseFloat(document.getElementById('unit-value').value);
+            const fromUnit = document.getElementById('from-unit').value;
+            const toUnit = document.getElementById('to-unit').value;
+            
+            const conversions = {
+                'km_m': 1000, 'km_cm': 100000, 'km_mile': 0.621371,
+                'm_km': 0.001, 'm_cm': 100, 'm_mile': 0.000621371,
+                'cm_km': 0.00001, 'cm_m': 0.01, 'cm_mile': 0.00000621371,
+                'mile_km': 1.60934, 'mile_m': 1609.34, 'mile_cm': 160934
+            };
+            
+            const key = `${fromUnit}_${toUnit}`;
+            const converted = value * (conversions[key] || 1);
+            
+            const resultDiv = document.getElementById('unit-result');
+            resultDiv.innerHTML = `<strong>${value} ${fromUnit}</strong> = <strong>${converted.toFixed(4)} ${toUnit}</strong>`;
+            resultDiv.style.display = 'block';
+        }
+
+        function calculateAge() {
+            const dob = new Date(document.getElementById('dob').value);
+            const today = new Date();
+            
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+            
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            const resultDiv = document.getElementById('age-result');
+            resultDiv.innerHTML = `<strong>${currentLang === 'ar' ? 'عمرك' : 'Your Age'}:</strong> ${years} ${currentLang === 'ar' ? 'سنة' : 'years'} ${months} ${currentLang === 'ar' ? 'شهر' : 'months'} ${days} ${currentLang === 'ar' ? 'يوم' : 'days'}`;
+            resultDiv.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
